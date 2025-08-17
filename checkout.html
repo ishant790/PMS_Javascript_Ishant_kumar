@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PMS - Checkout</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="user-dashboard.html">Product Catalog</a>
+      <div class="ms-auto">
+        <button class="btn btn-outline-light" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Checkout Section -->
+  <div class="container mt-5">
+    <h2 class="mb-4">🛒 Your Cart</h2>
+    <div id="cartItems" class="mb-4"></div>
+    <h4>Total: ₹<span id="totalPrice">0</span></h4>
+    <button class="btn btn-success mt-3" onclick="checkout()">Proceed to Checkout</button>
+  </div>
+
+  <!-- Script -->
+  <script>
+    const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+
+    // Redirect if not logged in or not user
+    if (!loggedInUser || loggedInUser.role !== "user") {
+      alert("Access Denied!");
+      window.location.href = "login.html";
+    }
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    function renderCart() {
+      const cartItemsDiv = document.getElementById("cartItems");
+      const totalPriceSpan = document.getElementById("totalPrice");
+      cartItemsDiv.innerHTML = "";
+
+      if (cart.length === 0) {
+        cartItemsDiv.innerHTML = `<p class="text-muted">Your cart is empty.</p>`;
+        totalPriceSpan.textContent = "0";
+        return;
+      }
+
+      let total = 0;
+      cart.forEach((item, index) => {
+        total += item.price * item.qty;
+        cartItemsDiv.innerHTML += `
+          <div class="card mb-3 shadow-sm">
+            <div class="row g-0 align-items-center">
+              <div class="col-md-2">
+                <img src="${item.image}" class="img-fluid rounded-start" alt="${item.name}">
+              </div>
+              <div class="col-md-6">
+                <div class="card-body">
+                  <h5 class="card-title">${item.name}</h5>
+                  <p class="card-text">Price: ₹${item.price}</p>
+                  <p class="card-text">Quantity: 
+                    <button class="btn btn-sm btn-outline-secondary" onclick="updateQty(${index}, -1)">-</button>
+                    ${item.qty}
+                    <button class="btn btn-sm btn-outline-secondary" onclick="updateQty(${index}, 1)">+</button>
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-4 text-end pe-3">
+                <button class="btn btn-danger mt-3" onclick="removeItem(${index})">Remove</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      totalPriceSpan.textContent = total;
+    }
+
+    // Update item quantity
+    function updateQty(index, change) {
+      cart[index].qty += change;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    // Remove item
+    function removeItem(index) {
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    // Checkout
+    function checkout() {
+      if (cart.length === 0) {
+        alert("Cart is empty!");
+        return;
+      }
+      alert("✅ Order placed successfully!");
+      localStorage.removeItem("cart");
+      window.location.href = "user-dashboard.html";
+    }
+
+    // Logout
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "login.html";
+    }
+
+    renderCart();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "username": "admin",
+      "password": "admin123",
+      "role": "admin"
+    },
+    {
+      "id": "2",
+      "username": "john",
+      "password": "john123",
+      "role": "user"
+    },
+    {
+      "id": "3",
+      "username": "mary",
+      "password": "mary123",
+      "role": "user"
+    },
+    {
+      "id": "2e5f",
+      "name": "ishant",
+      "email": "xyz@gmail.com",
+      "password": "xyz",
+      "role": "user"
+    },
+    {
+      "id": "6d19",
+      "name": "singh",
+      "email": "abc@gmail.com",
+      "password": "abc",
+      "role": "admin"
+    }
+  ],
+  "products": [
+    {
+      "id": "1",
+      "name": "iPhone 14",
+      "description": "Latest Apple iPhone 14 with A15 Bionic chip.",
+      "price": 79999,
+      "image": "images/apple.jpg"
+    },
+    {
+      "id": "2",
+      "name": "Samsung Galaxy S23",
+      "description": "Flagship Samsung smartphone with Snapdragon 8 Gen 2.",
+      "price": 74999,
+      "image": "images/sam.jpg"
+    },
+    {
+      "id": "3",
+      "name": "Sony Headphones",
+      "description": "Noise-cancelling over-ear headphones.",
+      "price": 12999,
+      "image": "images/headphones-5596990_1280.jpg"
+    },
+    {
+      "id": "4",
+      "name": "Dell Laptop",
+      "description": "Dell Inspiron 15 with Intel i7 processor and 16GB RAM.",
+      "price": 65999,
+      "image": "images/istockphoto-1153463276-1024x1024.jpg"
+    }
+  ],
+  "cart": [
+    {
+      "id": "1",
+      "userId": 2,
+      "productId": 1,
+      "qty": 1
+    },
+    {
+      "id": "2",
+      "userId": 2,
+      "productId": 3,
+      "qty": 2
+    }
+  ]
+}
